@@ -16,7 +16,7 @@ export default function About() {
         <meta name="robots" content="index, follow" />
         <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
         <meta name="language" content="English" />
-        <title>Alex Otieno | About Me </title>
+        <title>Alex Otieno | About</title>
       </Head>
       <Header />
       <AboutTopSection data={AboutPageData} />

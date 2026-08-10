@@ -1,0 +1,4 @@
+next.config.js
+postcss.config.js
+.next
+node_modules

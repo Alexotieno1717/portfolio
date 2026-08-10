@@ -1,39 +1,58 @@
 import { IHomePage } from '../../../types';
 
-interface homeContactProps {
+interface HomeContactProps {
   data: IHomePage;
 }
 
-const HomeContact = ({ data }: homeContactProps) => {
-  return (
-    <div className="lg:max-w-4xl xl:max-w-[1031px] mx-auto px-4 lg:px-0 mt-10 mb-8 lg:mb-0 lg:mt-0 lg:pb-20">
-      <div className="flex mb-6">
-        <h1 className="text-3xl font-medium text-white">
-          <span className="text-primary-purple">#</span>
-          {data.contacts.title}
-        </h1>
-        <div className="hidden md:block mt-4 ml-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="511" height="2" viewBox="0 0 511 2" fill="none">
-            <path fillRule="evenodd" clipRule="evenodd" d="M511 1.5H0V0.5H511V1.5Z" fill="#C778DD" />
-          </svg>
-        </div>
-      </div>
-      <div className="grid grid-cols-12 gap-8 md:gap-14">
-        <div className="col-span-12 md:col-span-8">
-          <p>{data.contacts.description}</p>
-        </div>
-        <div className="col-span-12 md:col-span-4">
-          <h2 className="text-base font-semibold pb-2">{data.contacts.contacts.title}</h2>
-          {data.contacts.contacts.contact.map((item, index) => (
-            <div className="flex mb-2" key={index}>
-              <img className="w-6" src={item.img} alt={item.id} />
-              <p className="text-sm font-normal text-primary-gray pt-1  pl-2">{item.description}</p>
-            </div>
-          ))}
+const contactHref = (id: string, value: string | number) => {
+  if (id === 'email') return `mailto:${value}`;
+  if (id === 'phone') return `tel:${String(value).replace(/\s/g, '')}`;
+  if (id === 'linkedin') return 'https://www.linkedin.com/in/alex-otieno-66a049162/';
+  return undefined;
+};
+
+const HomeContact = ({ data }: HomeContactProps) => (
+  <section className="mx-auto max-w-4xl px-4 py-16 xl:max-w-[1031px] lg:px-0 lg:py-20">
+    <div className="mb-10 flex items-center gap-4">
+      <h2 className="text-3xl font-medium text-white">
+        <span className="text-primary-purple">#</span>
+        {data.contacts.title}
+      </h2>
+      <span className="hidden h-px flex-1 bg-primary-purple/60 md:block" />
+    </div>
+    <div className="grid gap-8 md:grid-cols-12 md:gap-14">
+      <p className="max-w-2xl text-base leading-7 text-primary-gray md:col-span-7">{data.contacts.description}</p>
+      <div className="border border-primary-gray/40 bg-[#1d2026]/60 p-5 md:col-span-5">
+        <h3 className="mb-4 text-sm font-semibold text-white">{data.contacts.contacts.title}</h3>
+        <div className="space-y-3">
+          {data.contacts.contacts.contact.map((item) => {
+            const href = contactHref(item.id, item.description);
+            const content = (
+              <>
+                <img className="h-5 w-5" src={item.img} alt="" />
+                <span>{item.description}</span>
+              </>
+            );
+            return href ? (
+              <a
+                className="flex items-center gap-3 text-sm text-primary-gray transition hover:text-primary-purple"
+                href={href}
+                target={item.id === 'linkedin' ? '_blank' : undefined}
+                rel={item.id === 'linkedin' ? 'noreferrer' : undefined}
+                key={item.id}
+              >
+                {content}
+              </a>
+            ) : (
+              <div className="flex items-center gap-3 text-sm text-primary-gray" key={item.id}>
+                {content}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default HomeContact;

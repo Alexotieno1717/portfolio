@@ -1,91 +1,56 @@
-import { Links } from "@/constants";
-import Link from "next/link";
-import { Nav } from "../ui/ComponentsStyled";
-import useScrollPosition from "@/hooks/useScrollPosition";
-import { useState } from "react";
+import { Links } from '@/constants';
+import useScrollPosition from '@/hooks/useScrollPosition';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Nav } from '../ui/ComponentsStyled';
 
-interface HeaderProps {
-  colors?: {
-    bg: string;
-    buttonColor: string;
-    dividerColor: string;
-  };
-}
-
-const defaultValues = {
-  bg: "#282C33",
-  buttonColor: "#C778DD ",
-  dividerColor: "#C778DD",
-};
-
-const Header = ({ colors = defaultValues }: HeaderProps) => {
-  const [collapsed, setCollapsed] = useState<boolean>(false);
-
+const Header = () => {
+  const [collapsed, setCollapsed] = useState(false);
   const scrollPosition = useScrollPosition();
 
-  const toggleCollapse = () => setCollapsed(!collapsed);
-
   return (
-    <>
-      <Nav
-        $collapsed={collapsed}
-        $scrollPosition={scrollPosition}
-        $colors={colors}
-        className="transition ease-in-out delay-150 fixed w-full z-20 top-0 left-0"
-      >
-        <div className="lg:max-w-4xl xl:max-w-[1031px]  flex flex-wrap items-center justify-between mx-auto px-4 lg:px-0 py-4">
-          <Link href="/" className="flex items-center">
-            <img src="/logo.svg" alt="logo" className="w-48" />
-          </Link>
-          <div className="flex">
-            <button
-              onClick={toggleCollapse}
-              data-collapse-toggle="navbar-sticky"
-              type="button"
-              className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
-              aria-controls="navbar-sticky"
-              aria-expanded="false"
-            >
-              <span className="sr-only">Open main menu</span>
-              <svg
-                className="w-5 h-5"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 17 14"
-              >
-                <path
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M1 1h15M1 7h15M1 13h15"
-                />
-              </svg>
-            </button>
-          </div>
-          <div
-            className={`"justify-between w-full ${
-              collapsed === false && "hidden"
-            } lg:flex lg:w-auto lg:order-1"`}
-            id="navbar-sticky"
-          >
-            <ul className="flex flex-col gap-2 lg:gap-0 lg:items-center p-4 lg:p-0 mt-4 font-medium rounded lg:flex-row lg:space-x-6 xl:space-x-8 lg:mt-0 lg:border-0">
-              {Links.map((item, index) => (
+    <Nav $collapsed={collapsed} $scrollPosition={scrollPosition} className="fixed left-0 top-0 z-20 w-full transition">
+      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between px-4 py-4 xl:max-w-[1031px] lg:px-0">
+        <Link href="/" className="flex items-center" aria-label="Alex Otieno home">
+          <img src="/logo.svg" alt="Alex Otieno" className="w-40 sm:w-48" />
+        </Link>
+        <button
+          onClick={() => setCollapsed((isCollapsed) => !isCollapsed)}
+          type="button"
+          className="inline-flex items-center justify-center rounded-md p-2 text-primary-gray transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-purple lg:hidden"
+          aria-controls="site-navigation"
+          aria-expanded={collapsed}
+        >
+          <span className="sr-only">Toggle main menu</span>
+          <svg className="h-5 w-5" aria-hidden="true" viewBox="0 0 17 14" fill="none">
+            <path
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M1 1h15M1 7h15M1 13h15"
+            />
+          </svg>
+        </button>
+        <div id="site-navigation" className={`w-full ${collapsed ? 'block' : 'hidden'} lg:order-1 lg:block lg:w-auto`}>
+          <ul className="mt-4 flex flex-col gap-1 rounded-lg border border-white/10 bg-[#20232a] p-3 font-medium lg:mt-0 lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0">
+            {Links.map((item) => (
+              <li key={item.id}>
                 <Link
                   href={item.url}
-                  key={index}
                   target={item.target}
-                  className="transition ease-in-out delay-150  hover:text-primary-purple"
+                  rel={item.target === '_blank' ? 'noreferrer' : undefined}
+                  onClick={() => setCollapsed(false)}
+                  className="block rounded px-3 py-2 transition hover:bg-white/5 hover:text-primary-purple lg:px-0 lg:py-1"
                 >
                   {item.label}
                 </Link>
-              ))}
-            </ul>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Nav>
-    </>
+      </div>
+    </Nav>
   );
 };
 

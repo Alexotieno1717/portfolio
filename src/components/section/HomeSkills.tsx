@@ -1,35 +1,30 @@
 import { IHomePage } from '../../../types';
 
-interface homeSkillsProps {
+interface HomeSkillsProps {
   data: IHomePage;
 }
 
-const HomeSkills = ({ data }: homeSkillsProps) => {
-  return (
-    <div className="lg:max-w-4xl xl:max-w-[1031px] mx-auto px-4 lg:px-0 mt-10 lg:mt-0 lg:py-20">
-      <div className="flex mb-6">
-        <h1 className="text-3xl font-medium text-white">
-          <span className="text-primary-purple">#</span>
-          {data.skills.title}
-        </h1>
-        <div className="hidden md:block mt-4 ml-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="511" height="2" viewBox="0 0 511 2" fill="none">
-            <path fillRule="evenodd" clipRule="evenodd" d="M511 1.5H0V0.5H511V1.5Z" fill="#C778DD" />
-          </svg>
-        </div>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        {data.skills.skill.map((item, index) => (
-          <div className="border border-primary-gray" key={index}>
-            <h1 className="text-white text-base font-semibold border-b border-b-primary-gray py-2 px-2">
-              {item.title}
-            </h1>
-            <p className="text-primary-gray text-base font-normal py-2 px-2">{item.languages}</p>
-          </div>
-        ))}
-      </div>
+const HomeSkills = ({ data }: HomeSkillsProps) => (
+  <section className="mx-auto max-w-4xl px-4 py-16 xl:max-w-[1031px] lg:px-0 lg:py-20">
+    <div className="mb-10 flex items-center gap-4">
+      <h2 className="text-3xl font-medium text-white">
+        <span className="text-primary-purple">#</span>
+        {data.skills.title}
+      </h2>
+      <span className="hidden h-px flex-1 bg-primary-purple/60 md:block" />
     </div>
-  );
-};
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {data.skills.skill.map((item) => (
+        <div
+          className="border border-primary-gray/40 bg-white/[0.02] p-4 transition hover:border-primary-purple/60"
+          key={item.title}
+        >
+          <h3 className="mb-3 text-sm font-semibold text-white">{item.title}</h3>
+          <p className="text-sm leading-6 text-primary-gray">{item.languages}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
 export default HomeSkills;

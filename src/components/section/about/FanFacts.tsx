@@ -1,44 +1,27 @@
-const FanFacts = () => {
-  return (
-    <div className="lg:max-w-4xl xl:max-w-[1031px] mx-auto px-4 lg:px-0 mt-10 lg:mt-0 lg:pb-20">
-      <div className="mb-6">
-        <h1 className="text-3xl font-medium text-white">
-          <span className="text-primary-purple">#</span>
-          my-fun-facts
-        </h1>
-      </div>
-      <div className="grid grid-cols-12 gap-2 mb-8 md:mb-0">
-        <div className="col-span-12 md:col-span-9">
-          <div className="grid md:grid-cols-2 gap-2">
-            <div className="text-primary-gray text-base font-normal border">
-              <h1 className="text-white font-semibold py-2 px-2">
-                Dev with a passion for code and creativity
-              </h1>
-            </div>
-            <div className="text-primary-gray text-base font-normal border">
-              <h1 className="text-white font-semibold py-2 px-2">
-                I like summer ☀️ more than winter ❄️{" "}
-              </h1>
-            </div>
-            <div className="text-primary-gray text-base font-normal border">
-              <h1 className="text-white font-semibold py-2 px-2">
-                Football fanatic when not coding ⚽️
-              </h1>
-            </div>
-            <div className="text-primary-gray text-base font-normal border">
-              <h1 className="text-white font-semibold py-2 px-2">
-                I like pizza and pasta 🍕🍝
-              </h1>
-            </div>
-          </div>
-        </div>
-        <div className="hidden md:block col-span-3">
-          <img src="/assets/dots.png" alt="dots" className="ml-14" />
-          <img src="/assets/log.png" alt="logs" className="float-right mr-8" />
-        </div>
+const facts = [
+  ['01', 'Code + creativity', 'I enjoy the space where design thinking and engineering meet.'],
+  ['02', 'Summer person', 'Sunshine ☀️ over cold days ❄️, always.'],
+  ['03', 'Off-screen mode', 'Football fan when I’m not building on the web. ⚽️'],
+  ['04', 'Fuel', 'Pizza and pasta make a surprisingly good debugging companion. 🍕🍝'],
+];
+
+const FanFacts = () => (
+  <section className="mx-auto max-w-4xl px-4 pb-20 xl:max-w-[1031px] lg:px-0">
+    <div className="relative overflow-hidden border border-primary-gray/35 bg-[#1d2026]/70 p-6 md:p-9">
+      <div className="absolute -right-20 bottom-0 h-56 w-56 rounded-full border border-primary-purple/25" />
+      <p className="relative mb-3 text-sm uppercase tracking-[0.16em] text-primary-purple">03 · Beyond the browser</p>
+      <h2 className="relative mb-8 text-3xl font-medium text-white">A few human details.</h2>
+      <div className="relative grid gap-3 md:grid-cols-2">
+        {facts.map(([number, title, description]) => (
+          <article className="border border-primary-gray/30 bg-[#16181d]/70 p-5" key={number}>
+            <span className="text-sm text-primary-purple">{number}</span>
+            <h3 className="mt-5 text-lg font-medium text-white">{title}</h3>
+            <p className="mt-2 text-sm leading-6 text-primary-gray">{description}</p>
+          </article>
+        ))}
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default FanFacts;

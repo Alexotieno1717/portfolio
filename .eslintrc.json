@@ -1,0 +1,12 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "globals": {
+    "module": "readonly"
+  },
+  "overrides": [
+    {
+      "files": ["*.js"],
+      "env": { "node": true }
+    }
+  ]
+}

@@ -1,44 +1,39 @@
-import Link from "next/link";
+import Link from 'next/link';
 
-const Footer = () => {
-  return (
-    <section>
-      <hr className="bg-primary-gray border-primary-gray" />
-      <div className="lg:max-w-4xl xl:max-w-[1031px] mx-auto px-4 lg:px-0 mt-8">
-        <div className="flex flex-col md:flex-row justify-between">
-          <div className="pb-8 md:pb-0">
-            <img src="/logo.svg" alt="" className="w-48" />
-            <p className="text-base pt-4">
-              Web designer and Full-Stack developer
-            </p>
-            <p className="text-xs pt-2 text-primary-gray">
-              Design Credit ~ Elias from Figma communities
-            </p>
-          </div>
-          <div>
-            <h1 className="text-left pb-3">Media</h1>
-            <div className="flex gap-2">
-              <Link href="https://github.com/Alexotieno1717" target="_blank">
-                <img src="/project/Github.svg" alt="github" />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/in/alex-otieno-66a049162/"
-                target="_blank"
-              >
-                <img src="/project/Linkedin.svg" alt="linkedin" />
-              </Link>
-              <Link href="https://twitter.com/Bug_Killer01" target="_blank">
-                <img src="/project/Twitter.svg" alt="twitter" />
-              </Link>
-            </div>
-          </div>
+const Footer = () => (
+  <footer className="border-t border-primary-gray/30 bg-black/10">
+    <div className="mx-auto mt-8 max-w-4xl px-4 xl:max-w-[1031px] lg:px-0">
+      <div className="flex flex-col justify-between gap-8 pb-8 md:flex-row">
+        <div>
+          <img src="/logo.svg" alt="Alex Otieno" className="w-48" />
+          <p className="pt-4 text-base">Web designer &amp; full-stack developer</p>
+          <p className="pt-2 text-xs text-primary-gray">Built with Next.js, TypeScript &amp; Tailwind CSS</p>
         </div>
-        <div className="text-primary-gray text-center pt-12 pb-8">
-          <p>© Copyright 2023</p>
+        <div>
+          <h2 className="pb-3 text-left">Find me online</h2>
+          <div className="flex gap-3">
+            <Link href="https://github.com/Alexotieno1717" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <img src="/project/Github.svg" alt="" />
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/alex-otieno-66a049162/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <img src="/project/Linkedin.svg" alt="" />
+            </Link>
+            <Link href="https://twitter.com/Bug_Killer01" target="_blank" rel="noreferrer" aria-label="Twitter">
+              <img src="/project/Twitter.svg" alt="" />
+            </Link>
+          </div>
         </div>
       </div>
-    </section>
-  );
-};
+      <div className="border-t border-primary-gray/20 py-6 text-center text-sm text-primary-gray">
+        © {new Date().getFullYear()} Alex Otieno. All rights reserved.
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

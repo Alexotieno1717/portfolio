@@ -1,53 +1,83 @@
-import Link from "next/link";
-import { IHomePage } from "../../../types";
+import Link from 'next/link';
+import { IHomePage } from '../../../types';
 
 interface BannerSectionProps {
   data: IHomePage;
 }
 
-const BannerSection = ({ data }: BannerSectionProps) => {
-  return (
-    <div className="lg:max-w-4xl xl:max-w-[1031px]  flex flex-wrap items-center justify-between mx-auto px-4 lg:px-0 py-20">
-      <div className="grid grid-cols-1 md:grid-cols-2">
-        <div>
-          <h1 className="text-xl md:text-3xl font-semibold text-white pt-6 md:pt-32">
-            {data.landingHero.title}{" "}
-            <span className="text-primary-purple">
-              {data.landingHero.keyword}
-            </span>{" "}
-            and
-            <span className="text-primary-purple">
-              {" "}
-              {data.landingHero.Keyword1}
-            </span>
-          </h1>
-          <p className="text-primary-gray text-base font-normal pt-8 pb-6">
-            {data.landingHero.description}
-          </p>
+const BannerSection = ({ data }: BannerSectionProps) => (
+  <section className="mx-auto max-w-4xl px-4 pb-16 pt-28 xl:max-w-[1031px] lg:px-0 lg:pb-24">
+    <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div>
+        <div className="mb-8 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-primary-gray">
+          <span className="h-px w-10 bg-primary-purple" /> Portfolio / 2026{' '}
+          <span className="ml-2 flex items-center gap-2 text-primary-purple">
+            <span className="h-2 w-2 rounded-full bg-primary-purple" />
+            Available
+          </span>
+        </div>
+        <p className="mb-3 text-sm text-primary-purple">Hi, I&apos;m Alex.</p>
+        <h1 className="max-w-2xl text-5xl font-semibold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          I design <span className="text-primary-purple">useful</span> things for the web.
+        </h1>
+        <p className="mt-7 max-w-xl text-base leading-7 text-primary-gray md:text-lg">
+          {data.landingHero.description}. From first sketch to polished, maintainable product.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
             href={data.landingHero.buttonLink}
-            className="inline-flex items-center whitespace-nowrap btn-shadow border border-primary-purple hover:bg-primary-purple hover:bg-opacity-80 text-white px-6 py-1 text-base font-normal"
+            className="inline-flex items-center gap-3 bg-primary-purple px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#d48be6]"
           >
             {data.landingHero.buttonLable}
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/project" className="text-sm text-primary-gray transition hover:text-white">
+            Browse selected work <span className="text-primary-purple">↗</span>
           </Link>
         </div>
-        <div className="hidden md:block">
-          <img
-            src={data.landingHero.img}
-            alt="svg home art"
-            className="w-[505px] h-[397px] pt-16"
-          />
-          <div className="flex gap-2 border border-primary-gray w-[80%] ml-14 py-2 px-2">
-            <div className="bg-primary-purple w-4 h-4 mt-1 ml-"></div>
-            <p className="text-primary-gray text-base font-semibold">
-              Currently Working on{" "}
-              <span className="text-white">Olive tree CMS</span>
-            </p>
+        <div className="mt-12 flex flex-wrap gap-2">
+          <span className="border border-primary-gray/35 px-3 py-2 text-xs text-primary-gray">TypeScript</span>
+          <span className="border border-primary-gray/35 px-3 py-2 text-xs text-primary-gray">React</span>
+          <span className="border border-primary-gray/35 px-3 py-2 text-xs text-primary-gray">UI/UX</span>
+          <span className="border border-primary-gray/35 px-3 py-2 text-xs text-primary-gray">Full stack</span>
+        </div>
+      </div>
+      <div className="relative mx-auto w-full max-w-[430px] lg:max-w-none">
+        <div className="absolute -right-6 -top-6 h-28 w-28 border border-primary-purple/35" />
+        <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-full bg-primary-purple/15 blur-2xl" />
+        <div className="relative border border-primary-gray/40 bg-[#1d2026] shadow-2xl shadow-black/30">
+          <div className="flex items-center justify-between border-b border-primary-gray/30 px-4 py-3">
+            <div className="flex gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-primary-purple" />
+              <span className="h-2 w-2 rounded-full bg-primary-gray/50" />
+              <span className="h-2 w-2 rounded-full bg-primary-gray/50" />
+            </div>
+            <span className="text-[10px] uppercase tracking-[0.16em] text-primary-gray">alex@portfolio</span>
+          </div>
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#242833] to-[#17191e] px-5 pt-5">
+            <span className="absolute left-5 top-5 z-10 border border-primary-purple/50 bg-[#16181d]/90 px-3 py-1 text-[10px] uppercase tracking-wider text-primary-purple">
+              Currently crafting
+            </span>
+            <img
+              src={data.landingHero.img}
+              alt="Illustration of a developer at work"
+              className="mt-5 w-full transition duration-500 hover:scale-[1.03]"
+            />
+          </div>
+          <div className="grid grid-cols-2 divide-x divide-primary-gray/30 border-t border-primary-gray/30">
+            <div className="p-4">
+              <p className="text-[10px] uppercase tracking-wider text-primary-gray">Focus</p>
+              <p className="mt-1 text-sm text-white">Web experiences</p>
+            </div>
+            <div className="p-4">
+              <p className="text-[10px] uppercase tracking-wider text-primary-gray">Now</p>
+              <p className="mt-1 text-sm text-white">Olive Tree CMS</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default BannerSection;
