@@ -6,6 +6,7 @@ import Document, {
   DocumentContext,
   DocumentInitialProps,
 } from "next/document";
+import { dossierSans, dossierMono } from "../styles/fonts";
 
 class MyDocument extends Document {
   static async getInitialProps(
@@ -30,7 +31,7 @@ class MyDocument extends Document {
 
   render() {
     return (
-      <Html lang="en">
+      <Html lang="en" className={`${dossierSans.variable} ${dossierMono.variable}`}>
         <Head />
         <link rel="icon" href="/favicon.svg" />
         <body>
