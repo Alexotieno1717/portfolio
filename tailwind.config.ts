@@ -13,6 +13,16 @@ const config: Config = {
         "primary-gray": "#ABB2BF",
         "primary-dark-blue": "#282C33",
       },
+      fontFamily: {
+        dossier: ["var(--font-dossier)", "ui-sans-serif", "system-ui", "sans-serif"],
+        "dossier-mono": [
+          "var(--font-dossier-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
+      },
     },
   },
   plugins: [],
