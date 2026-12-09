@@ -4,10 +4,23 @@ import CompleteProject from "@/components/section/project/CompleteProject";
 import SmallProjects from "@/components/section/project/SmallProjects";
 import { projectPageData } from "@/mock";
 import Head from "next/head";
+import { IBM_Plex_Sans_Condensed, JetBrains_Mono } from 'next/font/google';
+
+const dossierSans = IBM_Plex_Sans_Condensed({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dossier',
+});
+
+const dossierMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-dossier-mono',
+});
 
 export default function Project() {
   return (
-    <main className="overflow-x-hidden">
+    <main className={`overflow-x-hidden ${dossierSans.variable} ${dossierMono.variable}`}>
       <Head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
