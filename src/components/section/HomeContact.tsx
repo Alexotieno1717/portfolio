@@ -11,18 +11,21 @@ const contactHref = (id: string, value: string | number) => {
   return undefined;
 };
 
+const channelCode: Record<string, string> = {
+  email: 'CH-01',
+  landmark: 'CH-02',
+  linkedin: 'CH-03',
+  phone: 'CH-04',
+};
+
 const HomeContact = ({ data }: HomeContactProps) => {
   const email = data.contacts.contacts.contact.find((item) => item.id === 'email');
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-16 xl:max-w-[1031px] lg:px-0 lg:py-20">
-      <div className="mb-10 flex items-center gap-4">
-        <h2 className="text-3xl font-medium text-white md:text-4xl">
-          <span className="text-primary-purple">#</span>
-          {data.contacts.title}
-        </h2>
-        <span className="hidden h-px flex-1 bg-primary-purple/60 md:block" />
-      </div>
+      <p className="mb-6 font-dossier-mono text-xs uppercase tracking-[0.18em] text-primary-gray">
+        <span className="text-primary-purple">§4</span> — {data.contacts.title.toLowerCase()}
+      </p>
 
       <div className="relative overflow-hidden border border-primary-gray/30 bg-[#1d2026]/70 p-6 md:p-9 lg:p-10">
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-primary-purple/20 blur-3xl" />
@@ -30,55 +33,59 @@ const HomeContact = ({ data }: HomeContactProps) => {
 
         <div className="relative grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div className="flex flex-col items-start">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-primary-purple">
-              <span className="h-2 w-2 rounded-full bg-primary-purple shadow-[0_0_14px_#c778dd]" /> Available for select projects
+            <p className="flex items-center gap-2 font-dossier-mono text-xs uppercase tracking-[0.2em] text-primary-purple">
+              <span className="h-2 w-2 rounded-full bg-primary-purple shadow-[0_0_14px_#c778dd]" /> Available for
+              select projects
             </p>
-            <h3 className="mt-5 max-w-lg text-3xl font-medium leading-tight text-white md:text-4xl">
-              Let&apos;s turn your next idea into something people love to use.
+            <h3 className="mt-5 max-w-lg font-dossier text-3xl font-bold uppercase leading-tight text-white md:text-4xl">
+              Let&apos;s turn your next idea into something useful.
             </h3>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-primary-gray md:text-base">{data.contacts.description}</p>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-primary-gray md:text-base">
+              {data.contacts.description}
+            </p>
             {email && (
               <a
-                className="group mt-8 inline-flex items-center gap-3 bg-primary-purple px-5 py-3 text-sm font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-[#d48be6] hover:shadow-[0_14px_35px_rgba(199,120,221,0.3)]"
+                className="group mt-8 inline-flex items-center gap-3 bg-primary-purple px-5 py-3 font-dossier-mono text-sm font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-[#d48be6] hover:shadow-[0_14px_35px_rgba(199,120,221,0.3)]"
                 href={`mailto:${email.description}`}
               >
-                Start a conversation <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                Start a conversation{' '}
+                <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                  →
+                </span>
               </a>
             )}
           </div>
 
-          <aside className="border border-primary-gray/30 bg-[#17191f]/75 p-4 sm:p-5">
-            <div className="mb-3 flex items-center justify-between border-b border-primary-gray/25 px-2 pb-4">
-              <h3 className="text-sm font-medium text-white">{data.contacts.contacts.title}</h3>
-              <span className="text-primary-purple">↗</span>
-            </div>
-            <div className="space-y-1">
-              {data.contacts.contacts.contact.map((item) => {
-                const href = contactHref(item.id, item.description);
-                const content = (
-                  <>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-primary-gray/25 transition group-hover:border-primary-purple/60 group-hover:bg-primary-purple/10">
-                      <img className="h-5 w-5" src={item.img} alt="" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[10px] uppercase tracking-[0.16em] text-primary-gray">{item.id}</span>
-                      <span className="mt-1 block truncate text-sm text-white">{item.description}</span>
-                    </span>
-                    {href && <span className="ml-auto text-primary-gray transition group-hover:translate-x-1 group-hover:text-primary-purple" aria-hidden="true">→</span>}
-                  </>
-                );
-                const className = "group flex items-center gap-3 p-2 transition duration-300 hover:bg-white/[0.045]";
+          <div className="grid grid-cols-1 gap-px overflow-hidden border border-primary-gray/25 bg-primary-gray/25 sm:grid-cols-2">
+            {data.contacts.contacts.contact.map((item) => {
+              const href = contactHref(item.id, item.description);
+              const content = (
+                <>
+                  <p className="font-dossier-mono text-[10px] uppercase tracking-[0.12em] text-primary-purple">
+                    {channelCode[item.id] ?? 'CH-00'} / {item.id}
+                  </p>
+                  <p className="mt-1.5 text-sm text-white">{item.description}</p>
+                </>
+              );
+              const className = 'bg-[#101116] p-4 transition hover:bg-[#15171c]';
 
-                return href ? (
-                  <a className={className} href={href} target={item.id === 'linkedin' ? '_blank' : undefined} rel={item.id === 'linkedin' ? 'noreferrer' : undefined} key={item.id}>
-                    {content}
-                  </a>
-                ) : (
-                  <div className={className} key={item.id}>{content}</div>
-                );
-              })}
-            </div>
-          </aside>
+              return href ? (
+                <a
+                  className={className}
+                  href={href}
+                  target={item.id === 'linkedin' ? '_blank' : undefined}
+                  rel={item.id === 'linkedin' ? 'noreferrer' : undefined}
+                  key={item.id}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div className={className} key={item.id}>
+                  {content}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
